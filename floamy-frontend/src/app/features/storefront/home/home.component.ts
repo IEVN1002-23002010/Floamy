@@ -51,7 +51,7 @@ import { CustomerAuthModalComponent } from '../../auth/customer-auth-modal/custo
               </div>
               <div>
                 <div class="text-amber-500 text-xs tracking-wider">★★★★★</div>
-                <small class="text-xs text-[#011640]/70 font-medium">Favorito de más de 500 personas</small>
+                <small class="text-xs text-[#011640]/70 font-medium">El favorito de todos</small>
               </div>
             </div>
           </div>
@@ -284,7 +284,7 @@ import { CustomerAuthModalComponent } from '../../auth/customer-auth-modal/custo
                   BENEFICIO APP · 10% OFF
                 </span>
                 <h3 class="text-xl font-extrabold leading-snug">
-                  Tu primer helado va con descuento usn
+                  Tu primer helado va con descuento
                 </h3>
                 <p class="text-xs text-[#DFF0F7]/90 leading-relaxed">
                   Ordena desde la PWA, recoge sin filas en 15 min y aplica tu cupón de bienvenida.
@@ -569,6 +569,113 @@ import { CustomerAuthModalComponent } from '../../auth/customer-auth-modal/custo
         </div>
       </section>
 
+    </main>
+
+    <footer class="bg-[#011640] text-[#F7F3E9]">
+      <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-9">
+        <div class="space-y-3 lg:col-span-2">
+          <span class="inline-block text-2xl font-extrabold tracking-tight text-white">Floamy</span>
+          <p class="max-w-xs text-sm leading-relaxed text-[#DFF0F7]/75">
+            Helado artesanal preparado al momento para hacer más dulce tu día.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-sm font-extrabold tracking-wide">Explora</h2>
+          <nav aria-label="Enlaces del pie de página" class="mt-4 flex flex-col items-start gap-3 text-sm text-[#DFF0F7]/80">
+            <a routerLink="/" class="hover:text-white transition">Inicio</a>
+            <a routerLink="/sabores" class="hover:text-white transition">Sabores</a>
+            <a routerLink="/pedido" class="hover:text-white transition">Mi pedido</a>
+          </nav>
+        </div>
+
+        <div>
+          <h2 class="text-sm font-extrabold tracking-wide">Visítanos</h2>
+          <address class="mt-4 not-italic text-sm leading-relaxed text-[#DFF0F7]/80">
+            Floamy<br />
+            Blvd. Floamy 225, Col. San Carlos<br />
+            C.P. 37670, León, Guanajuato
+          </address>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Universidad+Tecnol%C3%B3gica+de+Le%C3%B3n%2C+Blvd.+Universidad+Tecnol%C3%B3gica+225%2C+Le%C3%B3n%2C+Guanajuato"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex mt-3 text-sm font-bold text-[#AAC8E0] hover:text-white transition">
+            Ver ubicación en Maps ↗
+          </a>
+        </div>
+
+        <div>
+          <h2 class="text-sm font-extrabold tracking-wide">Horario y contacto</h2>
+          <div class="mt-4 space-y-2 text-sm text-[#DFF0F7]/80">
+            <p>Lunes a sábado: 10:00–20:00</p>
+            <p>Domingo: 12:00–18:00</p>
+            <a href="tel:+524770000000" class="block hover:text-white transition">+52 477 000 0000</a>
+            <a href="mailto:hola@floamy.mx" class="block hover:text-white transition">hola@floamy.mx</a>
+            <small class="block pt-1 text-[11px] text-[#AAC8E0]">Datos ficticios para proyecto académico</small>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-sm font-extrabold tracking-wide">Síguenos</h2>
+          <div class="mt-4 flex flex-col items-start gap-3 text-sm text-[#DFF0F7]/80">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram" class="hover:text-white transition">Instagram ↗</a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Facebook" class="hover:text-white transition">Facebook ↗</a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir TikTok" class="hover:text-white transition">TikTok ↗</a>
+            <a href="#aviso-privacidad" (click)="openLegalModal($event, 'privacy')" class="pt-2 hover:text-white transition">Aviso de privacidad</a>
+            <a href="#terminos-compra" (click)="openLegalModal($event, 'terms')" class="hover:text-white transition">Términos de compra</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/15">
+        <p class="max-w-7xl mx-auto px-6 py-4 text-xs text-[#DFF0F7]/60">
+          © Floamy. Todos los derechos reservados.
+        </p>
+      </div>
+    </footer>
+
+      <!-- MODAL PARA AVISO DE PRIVACIDAD Y TÉRMINOS -->
+      <div *ngIf="legalModal()" role="dialog" aria-modal="true"
+           [attr.aria-labelledby]="legalModal() === 'privacy' ? 'privacy-title' : 'terms-title'"
+           (click)="legalModal.set(null)"
+           class="fixed inset-0 z-[60] flex items-center justify-center bg-[#011640]/65 backdrop-blur-xs p-4">
+        <section (click)="$event.stopPropagation()"
+                 class="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[#F7F3E9] rounded-3xl shadow-2xl border border-[#AAC8E0] p-6 sm:p-8 text-[#011640]">
+          <div class="flex items-start justify-between gap-4 mb-5">
+            <div>
+              <span class="text-[10px] font-extrabold tracking-widest uppercase text-[#6DA0BF]">FLOAMY · PROYECTO ACADÉMICO</span>
+              <h2 *ngIf="legalModal() === 'privacy'; else termsHeading" id="privacy-title" class="mt-1 text-2xl font-extrabold">Aviso de privacidad</h2>
+              <ng-template #termsHeading>
+                <h2 id="terms-title" class="mt-1 text-2xl font-extrabold">Términos de compra</h2>
+              </ng-template>
+            </div>
+            <button type="button" (click)="legalModal.set(null)" aria-label="Cerrar ventana"
+                    class="w-9 h-9 shrink-0 rounded-xl bg-white border border-[#AAC8E0] text-[#011640] font-bold hover:bg-[#DFF0F7]">✕</button>
+          </div>
+
+          <div *ngIf="legalModal() === 'privacy'; else termsBody" class="space-y-4 text-sm leading-relaxed text-[#011640]/80">
+            
+            <p><strong class="text-[#011640]">Responsable:</strong> Floamy.</p>
+            <p><strong class="text-[#011640]">Datos utilizados:</strong> nombre, correo electrónico, teléfono y la información necesaria para registrar y consultar pedidos dentro de la demostración.</p>
+            <p><strong class="text-[#011640]">Finalidades:</strong> crear y administrar cuentas, gestionar pedidos, mostrar su estado y atender dudas relacionadas con la compra.</p>
+            <p>Para solicitar la consulta o eliminación de datos de prueba, escribe a <a href="mailto:hola@floamy.mx" class="font-bold text-[#315d83] underline">hola@floamy.mx</a>.</p>
+          </div>
+
+          <ng-template #termsBody>
+            <div class="space-y-4 text-sm leading-relaxed text-[#011640]/80">
+              <p class="rounded-xl border border-[#AAC8E0] bg-[#DFF0F7]/70 p-3 text-xs font-semibold">
+              </p>
+              <ul class="list-disc space-y-2 pl-5">
+                <li>Los precios se muestran en pesos mexicanos y los productos están sujetos a disponibilidad.</li>
+                <li>Los pedidos se recogen en la sucursal indicada; por ahora no hay entrega a domicilio. El tiempo estimado es de 15 minutos y puede variar según la demanda.</li>
+                <li>Los cambios o cancelaciones pueden solicitarse antes de que comience la preparación; una vez iniciada, no se garantizan.</li>
+                <li>Las promociones aplican según las condiciones y vigencia que aparezcan en la página al momento de realizar el pedido.</li>
+              </ul>
+              <p>Si tienes dudas sobre un pedido, puedes escribir a <a href="mailto:hola@floamy.mx" class="font-bold text-[#315d83] underline">hola@floamy.mx</a> o llamar al <a href="tel:+524770000000" class="font-bold text-[#315d83] underline">+52 477 000 0000</a>.</p>
+            </div>
+          </ng-template>
+        </section>
+      </div>
+
       <!-- MODAL LIMPIO PARA DEJAR RESEÑA -->
       <div *ngIf="reviewModalOpen()"
            role="dialog"
@@ -628,7 +735,6 @@ import { CustomerAuthModalComponent } from '../../auth/customer-auth-modal/custo
       </div>
 
       <app-customer-auth-modal *ngIf="registerModalOpen()" initialMode="register" (close)="registerModalOpen.set(false)" />
-    </main>
   `
 })
 export class HomeComponent implements OnInit {
@@ -639,6 +745,7 @@ export class HomeComponent implements OnInit {
   sentMsg = signal('');
   registerModalOpen = signal(false);
   reviewModalOpen = signal(false);
+  legalModal = signal<'privacy' | 'terms' | null>(null);
   currentPage = signal(0);
   readonly pageSize = 3;
 
@@ -685,6 +792,11 @@ export class HomeComponent implements OnInit {
     if (this.currentPage() < this.totalPages() - 1) {
       this.currentPage.update((p) => p + 1);
     }
+  }
+
+  openLegalModal(event: Event, section: 'privacy' | 'terms') {
+    event.preventDefault();
+    this.legalModal.set(section);
   }
 
   submitReview() {

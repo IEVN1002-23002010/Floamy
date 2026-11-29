@@ -1,5 +1,6 @@
 import os
 import uuid
+from urllib.parse import urlsplit
 from flask import Blueprint, request, jsonify, current_app, send_from_directory, url_for
 from werkzeug.utils import secure_filename
 from app.extensions import get_db_connection
@@ -13,6 +14,23 @@ def _get_upload_dir():
     upload_dir = os.path.join(current_app.root_path, "static", "uploads", "presentations")
     os.makedirs(upload_dir, exist_ok=True)
     return upload_dir
+
+
+def _resolve_image_url(value):
+    """Rebuild local presentation image URLs using the current API host."""
+    raw = (value or "").strip()
+    if not raw:
+        return ""
+
+    parsed = urlsplit(raw)
+    path = parsed.path if parsed.scheme and parsed.netloc else raw
+    marker = "/api/presentations/uploads/"
+    marker_index = path.find(marker)
+    if marker_index >= 0:
+        upload_path = path[marker_index:]
+        return f"{request.host_url.rstrip('/')}{upload_path}"
+
+    return raw
 
 
 def _save_uploaded_image(file_storage):
@@ -101,6 +119,7 @@ def list_presentations():
         cursor.execute("SELECT * FROM presentaciones ORDER BY precio ASC, id ASC")
         rows = cursor.fetchall()
         for r in rows:
+            r["imagen_url"] = _resolve_image_url(r.get("imagen_url"))
             r["precio"] = float(r.get("precio") or 0)
             if "litros_consumidos" in r:
                 r["litros_consumidos"] = float(r["litros_consumidos"] or 0.25)

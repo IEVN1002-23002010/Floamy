@@ -1,5 +1,6 @@
 import os
 import uuid
+from urllib.parse import urlsplit
 from flask import Blueprint, request, jsonify, current_app, send_from_directory
 from werkzeug.utils import secure_filename
 from app.extensions import get_db_connection
@@ -17,6 +18,27 @@ def _upload_dir() -> str:
 
 def _allowed_file(filename: str) -> bool:
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+
+
+def _resolve_image_url(value: str | None) -> str:
+    """Rebuild locally uploaded image URLs using the host serving this API.
+
+    Older database rows may contain a LAN IP that is no longer reachable.
+    Keep external image URLs untouched and normalize only Floamy uploads.
+    """
+    raw = (value or "").strip()
+    if not raw:
+        return ""
+
+    parsed = urlsplit(raw)
+    path = parsed.path if parsed.scheme and parsed.netloc else raw
+    marker = "/api/products/uploads/"
+    marker_index = path.find(marker)
+    if marker_index >= 0:
+        upload_path = path[marker_index:]
+        return f"{request.host_url.rstrip('/')}{upload_path}"
+
+    return raw
 
 
 def _get_columns(cursor, table_name: str) -> set:
@@ -249,7 +271,7 @@ def list_products():
         activo = any(v["activo"] for v in variantes) if variantes else True
         stock_litros = float(h["stock_litros"] or 0)
         receta = recetas_map.get(hid, [])
-        img = h["imagen_url"] or ""
+        img = _resolve_image_url(h["imagen_url"])
 
         result.append({
             "id": hid,
