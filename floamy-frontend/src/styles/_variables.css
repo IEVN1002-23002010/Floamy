@@ -41,7 +41,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 .logo { display: inline-flex; align-items: center; gap: 10px; }
 .logo img { height: 34px; width: auto; object-fit: contain; }
-.logo-light img { filter: brightness(0) invert(1); }
+/* .logo-light img { filter: brightness(0) invert(1); } */
 
 .primary-btn {
   background: var(--navy);

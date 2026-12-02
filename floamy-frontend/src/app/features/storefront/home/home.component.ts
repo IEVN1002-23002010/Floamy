@@ -72,8 +72,8 @@ import { CustomerAuthModalComponent } from '../../auth/customer-auth-modal/custo
       </section>
 
       <!-- 2. SECCIÓN INMERSIVA: LA TEXTURA FLOE -->
-      <section class="relative py-24 bg-cover bg-center bg-fixed"
-               style="background-image: url('https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=1600&q=80');">
+      <section class="relative py-24 bg-cover bg-center bg-fixed" 
+              style="background-image: url('http://localhost:5000/api/products/uploads/e06e47927a674f55a0589acaa6c67b71.png');">
         <div class="absolute inset-0 bg-gradient-to-r from-[#011640]/95 via-[#011640]/85 to-[#6DA0BF]/75"></div>
         
         <div class="relative z-10 max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center text-[#F7F3E9]">
@@ -106,9 +106,9 @@ import { CustomerAuthModalComponent } from '../../auth/customer-auth-modal/custo
 
           <div class="lg:col-span-5">
             <div class="p-6 rounded-3xl bg-[#F7F3E9]/10 backdrop-blur-md border border-[#AAC8E0]/30 space-y-4 shadow-2xl">
-              <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80" 
-                   alt="Helado artesanal Floamy" 
-                   class="w-full h-56 object-cover rounded-2xl shadow-lg" />
+             <img src="http://localhost:5000/api/presentations/uploads/Interior%20moderno%20de%20helader%C3%ADa%20Fluamy.png" 
+     alt="Helado artesanal Floamy" 
+     class="w-full h-56 object-cover object-[center_60%] rounded-2xl shadow-lg" />
               <div class="flex items-center justify-between text-xs text-[#DFF0F7]">
                 <span class="font-semibold">Sucursal Floamy · Recoge en barra</span>
                 <span class="px-2.5 py-1 rounded-lg bg-[#011640] text-[#F7F3E9]">Listo en 15 min</span>
@@ -209,9 +209,9 @@ import { CustomerAuthModalComponent } from '../../auth/customer-auth-modal/custo
             <div class="group p-4 rounded-3xl bg-[#F7F3E9]/10 backdrop-blur-md border border-[#AAC8E0]/30 text-[#F7F3E9] flex flex-col justify-between space-y-4 hover:bg-[#F7F3E9]/15 transition">
               <div class="space-y-3">
                 <div class="h-44 rounded-2xl overflow-hidden relative">
-                  <img src="https://images.unsplash.com/photo-1516559828984-fb3b99548b21?auto=format&fit=crop&w=600&q=80" 
-                       alt="Cono de helado artesanal" 
-                       class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                 <img src="http://localhost:5000/api/presentations/uploads/cono.png" 
+     alt="Cono de helado artesanal" 
+     class="w-full h-full object-cover object-[center_25%] group-hover:scale-105 transition duration-500" />
                   <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#011640]/90 text-xs font-extrabold text-[#F7F3E9]">
                     $35
                   </span>
@@ -233,9 +233,9 @@ import { CustomerAuthModalComponent } from '../../auth/customer-auth-modal/custo
             <div class="group p-4 rounded-3xl bg-[#F7F3E9]/10 backdrop-blur-md border border-[#AAC8E0]/30 text-[#F7F3E9] flex flex-col justify-between space-y-4 hover:bg-[#F7F3E9]/15 transition">
               <div class="space-y-3">
                 <div class="h-44 rounded-2xl overflow-hidden relative">
-                  <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80" 
-                       alt="Vaso 8 oz de helado artesanal" 
-                       class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <img src="http://localhost:5000/api/presentations/uploads/Vaso%20Flowamy%20de%20chocolate%20en%20tonos%20pastel.png" 
+     alt="Vaso 8 oz de helado artesanal" 
+     class="w-full h-full object-cover object-[center_62%] group-hover:scale-105 transition duration-500" />
                   <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#011640]/90 text-xs font-extrabold text-[#F7F3E9]">
                     $45
                   </span>
@@ -257,9 +257,9 @@ import { CustomerAuthModalComponent } from '../../auth/customer-auth-modal/custo
             <div class="group p-4 rounded-3xl bg-[#F7F3E9]/10 backdrop-blur-md border border-[#AAC8E0]/30 text-[#F7F3E9] flex flex-col justify-between space-y-4 hover:bg-[#F7F3E9]/15 transition">
               <div class="space-y-3">
                 <div class="h-44 rounded-2xl overflow-hidden relative">
-                  <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?auto=format&fit=crop&w=600&q=80" 
-                       alt="Litro de helado artesanal" 
-                       class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <img src="http://localhost:5000/api/presentations/uploads/Tarrina%20Flowamy%20sobre%20fondo%20pastel.png" 
+     alt="Litro de helado artesanal" 
+     class="w-full h-full object-cover object-[center_80%] group-hover:scale-105 transition duration-500" />
                   <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#011640]/90 text-xs font-extrabold text-[#F7F3E9]">
                     $150
                   </span>
